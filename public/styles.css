@@ -871,10 +871,10 @@ nav {
 }
 
 .review__member img {
-  width: 60px;
+  width: 100%;
   height: 60px;
   border-radius: 50%;
-  object-fit: cover;
+  object-fit: contain;
   flex-shrink: 0;
 }
 .review__member__details h4 {
