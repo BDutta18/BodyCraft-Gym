@@ -1,0 +1,70 @@
+<section id="bmi-calculator" class="bmi-section">
+  <div class="container">
+    <h2 class="section-title">BMI Calculator</h2>
+    <p class="section-subtitle">Know your Body Mass Index and get instant tips.</p>
+
+    <div class="bmi-grid">
+      <!-- FORM -->
+      <form id="bmiForm" class="bmi-card">
+        <h3>Enter your details</h3>
+
+        <div class="field">
+          <label for="height">Height (cm)</label>
+          <input type="number" id="height" min="80" max="250" placeholder="e.g., 170" required>
+        </div>
+
+        <div class="field">
+          <label for="weight">Weight (kg)</label>
+          <input type="number" id="weight" min="20" max="250" placeholder="e.g., 65" required>
+        </div>
+
+        <div class="field inline">
+          <div>
+            <label for="age">Age</label>
+            <input type="number" id="age" min="10" max="100" placeholder="e.g., 22">
+          </div>
+          <div>
+            <label for="gender">Gender</label>
+            <select id="gender">
+              <option value="">Prefer not to say</option>
+              <option>Female</option>
+              <option>Male</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">
+          <i class="ri-calculator-line"></i> Calculate BMI
+        </button>
+
+        <p class="muted note">* This tool uses standard WHO BMI categories (adults).</p>
+      </form>
+
+      <!-- RESULT -->
+      <div class="bmi-result bmi-card" aria-live="polite">
+        <h3>Your Result</h3>
+
+        <div class="bmi-score-wrap">
+          <div class="bmi-score" id="bmiScore">--</div>
+          <div class="bmi-category" id="bmiCategory">Awaiting input…</div>
+        </div>
+
+        <div class="progress">
+          <span id="bmiBar" style="width:0%"></span>
+        </div>
+
+        <ul class="bmi-tips" id="bmiTips">
+          <li>Enter your height and weight, then press Calculate.</li>
+        </ul>
+
+        <div class="bmi-legend">
+          <span><i class="dot under"></i> Underweight &lt; 18.5</span>
+          <span><i class="dot normal"></i> Normal 18.5–24.9</span>
+          <span><i class="dot over"></i> Overweight 25–29.9</span>
+          <span><i class="dot obese"></i> Obese ≥ 30</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
