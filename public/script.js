@@ -569,3 +569,127 @@ enhancedStyle.textContent = `
   }
 `;
 document.head.appendChild(enhancedStyle);
+/* =========================
+   DARK MODE (persistent)
+========================= */
+(function themeInit(){
+  const KEY = "bc_theme";
+  const root = document.documentElement;
+  const saved = localStorage.getItem(KEY) || "light";
+  root.setAttribute("data-theme", saved);
+
+  const btn = document.getElementById("themeToggle");
+  const icon = document.getElementById("themeIcon");
+  if (icon) icon.className = saved === "dark" ? "ri-sun-line" : "ri-moon-line";
+
+  if (btn){
+    btn.addEventListener("click", () => {
+      const cur = root.getAttribute("data-theme") || "light";
+      const next = cur === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem(KEY, next);
+      if (icon) icon.className = next === "dark" ? "ri-sun-line" : "ri-moon-line";
+    });
+  }
+})();
+
+/* =========================
+   RESPONSIVE NAV
+========================= */
+(function navInit(){
+  const toggle = document.getElementById("navToggle");
+  const nav = document.getElementById("mainNav");
+  if (!toggle || !nav) return;
+
+  toggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("show");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.innerHTML = open ? '<i class="ri-close-line"></i>' : '<i class="ri-menu-line"></i>';
+  });
+
+  // Close on link click (mobile)
+  nav.querySelectorAll("a").forEach(a => {
+    a.addEventListener("click", () => {
+      if (nav.classList.contains("show")) {
+        nav.classList.remove("show");
+        toggle.setAttribute("aria-expanded","false");
+        toggle.innerHTML = '<i class="ri-menu-line"></i>';
+      }
+    });
+  });
+})();
+
+/* =========================
+   BMI CALCULATOR
+========================= */
+(function bmiInit(){
+  const form = document.getElementById("bmiForm");
+  const heightEl = document.getElementById("height");
+  const weightEl = document.getElementById("weight");
+  const bmiScoreEl = document.getElementById("bmiScore");
+  const bmiCategoryEl = document.getElementById("bmiCategory");
+  const bar = document.getElementById("bmiBar");
+  const tips = document.getElementById("bmiTips");
+
+  if (!form) return;
+
+  function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
+
+  function categorize(bmi){
+    if (bmi < 18.5) return { label:"Underweight", color:"#60a5fa", idx:10, tips:[
+      "Increase calorie intake with nutrient-dense foods.",
+      "Add strength training 2–3× per week.",
+      "Aim for balanced macros and adequate sleep."
+    ]};
+    if (bmi < 25) return { label:"Normal", color:"#22c55e", idx:35, tips:[
+      "Maintain a balanced diet and regular workouts.",
+      "Mix cardio + resistance training 3–5× weekly.",
+      "Keep hydrated and track consistency."
+    ]};
+    if (bmi < 30) return { label:"Overweight", color:"#f59e0b", idx:65, tips:[
+      "Create a slight calorie deficit (200–400/day).",
+      "Prioritize protein + daily steps/cardio.",
+      "Introduce progressive strength training."
+    ]};
+    return { label:"Obese", color:"#ef4444", idx:90, tips:[
+      "Consult a coach/doctor for a safe plan.",
+      "Low-impact cardio + gradual diet changes.",
+      "Focus on habits: sleep, hydration, step goals."
+    ]};
+  }
+
+  function render(bmi){
+    if (!isFinite(bmi)){ 
+      bmiScoreEl.textContent = "--";
+      bmiCategoryEl.textContent = "Awaiting input…";
+      bar.style.width = "0%";
+      tips.innerHTML = "<li>Enter your height and weight, then press Calculate.</li>";
+      return;
+    }
+    const rounded = Math.round(bmi * 10) / 10;
+    const meta = categorize(rounded);
+    bmiScoreEl.textContent = String(rounded);
+    bmiCategoryEl.textContent = meta.label;
+    bmiCategoryEl.style.color = meta.color;
+
+    // map BMI ~ 10–40 to bar width (0–100%)
+    const width = clamp(((rounded - 10) / (40 - 10)) * 100, 0, 100);
+    bar.style.width = width + "%";
+
+    tips.innerHTML = meta.tips.map(t => `<li>${t}</li>`).join("");
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const h = parseFloat(heightEl.value); // cm
+    const w = parseFloat(weightEl.value); // kg
+
+    if (!h || !w || h <= 0 || w <= 0){
+      render(NaN);
+      return;
+    }
+    const meters = h / 100;
+    const bmi = w / (meters * meters);
+    render(bmi);
+  });
+})();
