@@ -94,7 +94,7 @@ Use a name like `fix/navbar`, `feat/responsive-footer`, `docs/update-readme`, et
 
 ---
 
-### 4. 💻 Make Your Changes
+### 4. 💻 Make Your Changes  
 
 Now you can:
 
