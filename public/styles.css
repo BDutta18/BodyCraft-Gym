@@ -51,11 +51,13 @@
   background-color: var(--secondary-color);
   border-radius: 5px;
   cursor: pointer;
-  transition: 0.3s;
+  transition: all 0.3s ease;
 }
 
 .btn:hover {
-  background-color: var(--secondary-color-dark);
+  background-color: #468849;   /* darker green */
+  transform: scale(1.05);      /* slightly bigger */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);  /* shadow */
 }
 
 
