@@ -42,8 +42,14 @@
       <li class="link"><a href="#join">Contact Us</a></li>
     </ul>
 
-    <!-- Profile Button -->
-    <div class="profile-container">
+    <!-- Auth Buttons (shown when logged out) -->
+    <div class="auth-buttons" id="authButtons" style="display:none; gap: 0.75rem; align-items:center;">
+      <a href="login.html" class="btn" style="padding: 0.6rem 1rem;">Login</a>
+      <a href="signup.html" class="btn" style="padding: 0.6rem 1rem;">Sign Up</a>
+    </div>
+
+    <!-- Profile Button (shown when logged in) -->
+    <div class="profile-container" id="profileContainer" style="display:none;">
       <button class="profile-btn" id="profileBtn">
         <i class="ri-user-line"></i>
         <span>Profile</span>
@@ -101,7 +107,7 @@
             <i class="ri-bar-chart-line"></i>
             View Stats
           </button>
-          <button class="profile-action-btn logout">
+          <button class="profile-action-btn logout" id="logoutBtn">
             <i class="ri-logout-box-line"></i>
             Logout
           </button>

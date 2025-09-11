@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Login - BodyCraft Gym</title>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="index.html" class="link" style="margin-right:auto;">← Back</a>
+      <h3 style="margin: 0 auto;">Login</h3>
+    </nav>
+
+    <section class="section__container" style="max-width: 420px; margin: 3rem auto;">
+      <div class="price__card" style="padding: 1.5rem;">
+        <div class="price__card__content">
+          <h4>Welcome back</h4>
+          <p>Login to continue your fitness journey</p>
+        </div>
+
+        <form id="loginForm" class="diet__form" style="gap: 1rem;">
+          <div class="diet__form__row">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" required placeholder="you@example.com" />
+          </div>
+          <div class="diet__form__row">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" required placeholder="••••••••" />
+          </div>
+          <button class="btn" type="submit" style="width:100%;">Login</button>
+          <p style="text-align:center; margin-top:0.5rem;">Don't have an account? <a href="signup.html">Sign up</a></p>
+        </form>
+      </div>
+    </section>
+
+    <script>
+      document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value.trim();
+        const password = document.getElementById('loginPassword').value;
+
+        const stored = JSON.parse(localStorage.getItem('users') || '[]');
+        const user = stored.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === password);
+        if (!user) {
+          alert('Invalid email or password');
+          return;
+        }
+        localStorage.setItem('authUser', JSON.stringify({
+          email: user.email,
+          firstName: user.firstName,
+          lastName: user.lastName
+        }));
+        // Optionally hydrate profile defaults used in index profile card
+        const existing = JSON.parse(localStorage.getItem('userData') || '{}');
+        localStorage.setItem('userData', JSON.stringify({
+          ...existing,
+          firstName: user.firstName || existing.firstName,
+          lastName: user.lastName || existing.lastName
+        }));
+        window.location.href = 'index.html';
+      });
+    </script>
+  </body>
+  </html>
+
+

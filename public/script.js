@@ -20,6 +20,7 @@ document.addEventListener("DOMContentLoaded", function () {
   initializeAnimations();
   initializeTouchSupport();
   initializePerformanceOptimizations();
+  initializeAuthVisibility();
 });
 
 // Back to Top functionality
@@ -106,8 +107,9 @@ function initializeProfileActions() {
       setTimeout(() => {
         this.style.transform = "scale(1)";
         if (confirm("Are you sure you want to logout?")) {
-          alert("Logout functionality will be implemented here!");
+          localStorage.removeItem('authUser');
           document.getElementById("profileDropdown").classList.remove("active");
+          initializeAuthVisibility();
         }
       }, 150);
     });
@@ -192,6 +194,28 @@ function initializeMobileNavigation() {
 
     // Add touch gesture support for mobile
     initializeTouchGestures();
+  }
+}
+
+// Toggle Login/Signup vs Profile based on auth state
+function initializeAuthVisibility() {
+  const authButtons = document.getElementById('authButtons');
+  const profileContainer = document.getElementById('profileContainer');
+  const authUser = JSON.parse(localStorage.getItem('authUser') || 'null');
+
+  if (authButtons && profileContainer) {
+    if (authUser) {
+      authButtons.style.display = 'none';
+      profileContainer.style.display = 'block';
+      // Update profile name if available
+      const nameEl = document.getElementById('userName');
+      if (nameEl && authUser.firstName) {
+        nameEl.textContent = `${authUser.firstName} ${authUser.lastName || ''}`.trim();
+      }
+    } else {
+      authButtons.style.display = 'flex';
+      profileContainer.style.display = 'none';
+    }
   }
 }
 

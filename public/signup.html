@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.4.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Sign Up - BodyCraft Gym</title>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a href="index.html" class="link" style="margin-right:auto;">← Back</a>
+      <h3 style="margin: 0 auto;">Sign Up</h3>
+    </nav>
+
+    <section class="section__container" style="max-width: 520px; margin: 3rem auto;">
+      <div class="price__card" style="padding: 1.5rem;">
+        <div class="price__card__content">
+          <h4>Create your account</h4>
+          <p>Join BodyCraft Gym and start your transformation</p>
+        </div>
+
+        <form id="signupForm" class="diet__form" style="gap: 1rem;">
+          <div class="diet__form__row">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" required placeholder="John" />
+          </div>
+          <div class="diet__form__row">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" required placeholder="Doe" />
+          </div>
+          <div class="diet__form__row">
+            <label for="email">Email</label>
+            <input type="email" id="email" required placeholder="you@example.com" />
+          </div>
+          <div class="diet__form__row">
+            <label for="password">Password</label>
+            <input type="password" id="password" minlength="6" required placeholder="At least 6 characters" />
+          </div>
+          <button class="btn" type="submit" style="width:100%;">Create account</button>
+          <p style="text-align:center; margin-top:0.5rem;">Already have an account? <a href="login.html">Login</a></p>
+        </form>
+      </div>
+    </section>
+
+    <script>
+      document.getElementById('signupForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const firstName = document.getElementById('firstName').value.trim();
+        const lastName = document.getElementById('lastName').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+
+        const users = JSON.parse(localStorage.getItem('users') || '[]');
+        if (users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+          alert('Account already exists with this email');
+          return;
+        }
+        users.push({ firstName, lastName, email, password });
+        localStorage.setItem('users', JSON.stringify(users));
+        alert('Signup successful! Please login.');
+        window.location.href = 'login.html';
+      });
+    </script>
+  </body>
+  </html>
+
+
